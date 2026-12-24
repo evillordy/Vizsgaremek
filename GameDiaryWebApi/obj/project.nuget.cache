@@ -1,11 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "iMluBO7Vbyw=",
+  "dgSpecHash": "mIAdIw1eVXY=",
   "success": true,
   "projectFilePath": "C:\\Users\\Evillordy\\Desktop\\Fontos\\Vizsgaremek\\Backend\\GameDiaryWebApi\\GameDiaryWebApi\\GameDiaryWebApi.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Evillordy\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.16\\microsoft.aspnetcore.openapi.10.0.16.nupkg.sha512",
-    "C:\\Users\\Evillordy\\.nuget\\packages\\microsoft.openapi\\2.13.0\\microsoft.openapi.2.13.0.nupkg.sha512"
+    "C:\\Users\\Evillordy\\.nuget\\packages\\microsoft.openapi\\2.13.0\\microsoft.openapi.2.13.0.nupkg.sha512",
+    "C:\\Users\\Evillordy\\.nuget\\packages\\scalar.aspnetcore\\3.6.0\\scalar.aspnetcore.3.6.0.nupkg.sha512"
   ],
   "logs": []
 }

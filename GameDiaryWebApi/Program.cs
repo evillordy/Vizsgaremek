@@ -1,4 +1,6 @@
 
+using Scalar.AspNetCore;
+
 namespace GameDiaryWebApi
 {
     public class Program
@@ -19,6 +21,7 @@ namespace GameDiaryWebApi
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
+                app.MapScalarApiReference();
             }
 
             app.UseHttpsRedirection();

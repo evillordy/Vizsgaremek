@@ -7,5 +7,6 @@
         public string Genre { get; set; }
         public string Developer { get; set; }
         public DateTime ReleaseDate { get; set; }
+        public string Reviews { get; set; }
     }
 }
