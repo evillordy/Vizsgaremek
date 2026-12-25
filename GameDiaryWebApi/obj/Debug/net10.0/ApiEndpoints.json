@@ -1,0 +1,18 @@
+[
+  {
+    "ContainingType": "GameDiaryWebApi.Controllers.RolesController",
+    "Method": "NewUser",
+    "RelativePath": "roles/NewUser",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "newUserDto",
+        "Type": "GameDiaryWebApi.Models.DTO.NewUserDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

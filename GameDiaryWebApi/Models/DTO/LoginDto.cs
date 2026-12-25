@@ -4,7 +4,7 @@ namespace GameDiaryWebApi.Models.DTO
 {
     public class LoginDto
         (
-    [Required] string EmailOrUsername,
+    [Required] string Email,
     [Required] string Password
         );
     
