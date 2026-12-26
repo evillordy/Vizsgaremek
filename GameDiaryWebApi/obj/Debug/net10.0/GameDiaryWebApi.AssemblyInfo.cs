@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GameDiaryWebApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+162a0769748fbc15dab20284fcc82dbfbda1e79f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b1879fdbf9f1784ee5738e1a91f7aba7a9fae00c")]
 [assembly: System.Reflection.AssemblyProductAttribute("GameDiaryWebApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GameDiaryWebApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

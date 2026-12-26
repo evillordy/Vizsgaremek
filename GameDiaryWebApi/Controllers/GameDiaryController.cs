@@ -1,50 +1,52 @@
 ﻿using GameDiaryWebApi.Models;
 using GameDiaryWebApi.Models.DTO;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using MySqlX.XDevAPI.Common;
 using Microsoft.EntityFrameworkCore;
 
 namespace GameDiaryWebApi.Controllers
 {
-    //[Route("api/[controller]")]
-   // [ApiController]
-   // public class GameDiaryController : ControllerBase
-   // {
-        //elvileg az async Task a legjobb vezérlő módszer?
-
-
-
-   //     [HttpGet]
-   //     public async Task<IActionResult>
-
-   // }
-    [Route("roles")]
+    [Route("user")]
     [ApiController]
-    public class RolesController : ControllerBase
+    public class GameDiaryController : ControllerBase
     {
-        private readonly Authuser _context;
-        public RolesController(Authuser context)
+        private readonly GamediaryContext _context;
+
+        public GameDiaryController(GamediaryContext context)
         {
             _context = context;
         }
+
         [HttpPost("NewUser")]
-        public async Task<IActionResult> NewUser([FromBody] NewUserDto newUserDto)
+        public async Task<IActionResult> NewUser([FromBody] NewUserDto? newUserDto)
         {
-            var user = new Users
+            if (newUserDto is null)
             {
-                Id = Guid.NewGuid(), 
-                UserName = newUserDto.UserName,
-                Email = newUserDto.Email,
-                PasswordHash = newUserDto.PasswordHash,
-            };
-            if (user is null)
-            {
-                return StatusCode(404, new { message = "WTF?", result = user });
+                return BadRequest(new { message = "Hiányzó kérésadat." });
             }
-           // await _context.Users.AddAsync(user);
-            await _context.SaveChangesAsync();
-            return StatusCode(201, new { message = "OK!!!"});
+
+            try
+            {
+                var user = new User
+                {
+                    Id = Guid.NewGuid(),
+                    UserName = newUserDto.UserName,
+                    Email = newUserDto.Email,
+                    Password = newUserDto.PasswordHash,
+                };
+
+                await _context.Users.AddAsync(user);//itt valami szarság van már megint a faszom kivan!
+                await _context.SaveChangesAsync();
+
+                return StatusCode(201, new { message = "OK!!!" });
+            }
+            catch (DbUpdateException ex)
+            {
+                return StatusCode(400, new
+                {
+                    message = "Adatbázis mentési hiba.",
+                    detail = ex.InnerException?.Message ?? ex.Message
+                });
+            }
         }
     }
 }
