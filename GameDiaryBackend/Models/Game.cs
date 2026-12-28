@@ -7,7 +7,7 @@ public partial class Game
 {
     public int Id { get; set; }
 
-    public string Title { get; set; } = null!;
+    public string GameName { get; set; } = null!;
 
     public string Genre { get; set; } = null!;
 

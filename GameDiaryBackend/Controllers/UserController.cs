@@ -40,7 +40,7 @@ namespace GameDiaryBackend.Controllers
                     Salt = salt
                 };
 
-                await _context.Users.AddAsync(user);//itt valami szarság van már megint a faszom kivan!
+                await _context.Users.AddAsync(user);
                 await _context.SaveChangesAsync();
 
                 return StatusCode(201, new { message = "OK!!!" });

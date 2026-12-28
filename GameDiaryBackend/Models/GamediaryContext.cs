@@ -39,7 +39,7 @@ public partial class GamediaryContext : DbContext
             entity.Property(e => e.Developer).HasMaxLength(50);
             entity.Property(e => e.Genre).HasMaxLength(50);
             entity.Property(e => e.ReleaseDate).HasColumnType("date");
-            entity.Property(e => e.Title).HasMaxLength(100);
+            entity.Property(e => e.GameName).HasMaxLength(100);
         });
 
         modelBuilder.Entity<Review>(entity =>
