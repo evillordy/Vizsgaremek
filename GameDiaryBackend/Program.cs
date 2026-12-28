@@ -1,5 +1,7 @@
 
 using GameDiaryBackend.Models;
+using GameDiaryBackend.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
@@ -12,7 +14,7 @@ namespace GameDiaryBackend
             var builder = WebApplication.CreateBuilder(args);
             builder.Services.AddDbContext<GamediaryContext>(options => options.UseMySQL(builder.Configuration.GetConnectionString("Mysql")));
 
-
+            builder.Services.AddScoped<PasswordHasher>();
             // Add services to the container.
 
             builder.Services.AddControllers();

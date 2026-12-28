@@ -1,7 +1,9 @@
 ﻿using GameDiaryBackend.Models;
+using GameDiaryBackend.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Cryptography.X509Certificates;
 
 namespace GameDiaryBackend.Controllers
 {
@@ -10,10 +12,12 @@ namespace GameDiaryBackend.Controllers
     public class UserController : ControllerBase
     {
         private readonly GamediaryContext _context;
+        private readonly PasswordHasher _passwordHasher;
 
-        public UserController(GamediaryContext context)
+        public UserController(GamediaryContext context, PasswordHasher passwordHasher)
         {
             _context = context;
+            _passwordHasher = passwordHasher;
         }
 
         [HttpPost("NewUser")]
@@ -26,12 +30,14 @@ namespace GameDiaryBackend.Controllers
 
             try
             {
+                (var hash, var salt) = _passwordHasher.HashPassword(newUserDto.Password);
                 var user = new User
                 {
                     Id = Guid.NewGuid(),
                     UserName = newUserDto.UserName,
                     Email = newUserDto.Email,
-                    Password = newUserDto.Password,
+                    Password = hash,
+                    Salt = salt
                 };
 
                 await _context.Users.AddAsync(user);//itt valami szarság van már megint a faszom kivan!
@@ -48,7 +54,39 @@ namespace GameDiaryBackend.Controllers
                 });
             }
         }
+
+
+        [HttpPost("login")]
+        public async Task<IActionResult> Login([FromBody] Models.DTO.LoginDto loginDto)
+        {
+
+            try
+            {
+                var user = await _context.Users.Include(u => u.Roles)
+                    .SingleOrDefaultAsync(u => u.Email == loginDto.Email);
+
+                if (user is null)
+                {
+                    return StatusCode(404, new { message = "Nincs ilyen regisztrált fiók." });
+                }
+                // Ez vizsgálja meg hogy loginDto ban tárol jelszó az ugyanaz e mint a user adatbázisban lévő tikosítással
+                var isValid = _passwordHasher.Verify(loginDto.Password!, user.Password!, user.Salt!);
+
+                if (isValid == true)
+                {
+                    return StatusCode(200, new { message = "Sikeres bejelentkezés", result = user });
+                }                       
+                return StatusCode(401, new { message = "Hibás email vagy jelszó" });
+            }
+            catch (Exception e)
+            {
+                return StatusCode(400, new { message = e.Message });
+            }
+
+        }
+
     }
 
 }
+
 
