@@ -1,0 +1,6 @@
+@GameDiaryBackend_HostAddress = http://localhost:5195
+
+GET {{GameDiaryBackend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
