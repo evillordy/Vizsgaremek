@@ -1,5 +1,7 @@
 ﻿using GameDiaryBackend.Models;
+using GameDiaryBackend.Models.DTO;
 using GameDiaryBackend.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -84,7 +86,16 @@ namespace GameDiaryBackend.Controllers
             }
 
         }
-
+        /*[HttpDelete("{id}")]
+        [Authorize(Roles = "admin")]
+        public async Task<IActionResult> DeleteUser(Guid id)
+        {
+            if (IsOwnId(id))
+            {
+                return StatusCode(400, new {message = "Önmagam nem törölhetem."})
+            }
+        }
+        */
     }
 
 }

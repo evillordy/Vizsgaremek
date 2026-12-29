@@ -58,7 +58,7 @@ namespace GameDiaryBackend.Controllers
                     GameName = gameListDto.GameName,
                     Genre = gameListDto.Genre,
                     Developer = gameListDto.Developer,
-                    ReleaseDate = gameListDto.ReleaseDate,
+                    ReleaseDate = gameListDto.ReleaseDate,//Itt valami nem jó mert ha hozzáadok értéket akkor hibára fut
                 };
                 await _context.Games.AddAsync(GameName);
 
@@ -86,5 +86,6 @@ namespace GameDiaryBackend.Controllers
                 return StatusCode(400, new { message = "Hiba!" });
             }
             }
+
     }
 }
