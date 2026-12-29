@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
+using MySql.Data.MySqlClient;
 
 namespace GameDiaryBackend.Controllers
 {
@@ -62,12 +63,28 @@ namespace GameDiaryBackend.Controllers
                 await _context.Games.AddAsync(GameName);
 
                 await _context.SaveChangesAsync();
-                return StatusCode(201, new { messege = "Gec" });
+                return StatusCode(201, new { messege = "Hozzáadva a listához!" });
             }
             catch (Exception e)
             {
-                return StatusCode(404, new { message = "Nem sikerült" });
+                return StatusCode(404, new { message = "Nem sikerült a servert elérni." });
             }
+           
         }
+        [HttpGet("listAll")]
+        public async Task<IActionResult> GetGames()
+        {
+            try
+            {
+                var lista = await _context.Games.OrderBy(g => g.GameName).Select(g => new {g.GameName, g.Genre, g.Developer, g.ReleaseDate})
+                    .ToListAsync();
+                return StatusCode(200, new {message = "A lista: ", result = lista});
+                
+            }
+            catch (Exception e)
+            {
+                return StatusCode(400, new { message = "Hiba!" });
+            }
+            }
     }
 }
