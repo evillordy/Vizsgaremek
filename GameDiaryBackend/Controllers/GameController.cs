@@ -1,6 +1,7 @@
 ﻿using GameDiaryBackend.Models;
 using GameDiaryBackend.Models.DTO;
 using Google.Protobuf.Collections;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -48,7 +49,7 @@ namespace GameDiaryBackend.Controllers
             {
                 return Conflict(new { message = "Ez már van" });
             }
-           
+
             try
             {
 
@@ -69,23 +70,36 @@ namespace GameDiaryBackend.Controllers
             {
                 return StatusCode(404, new { message = "Nem sikerült a servert elérni." });
             }
-           
+
         }
         [HttpGet("listAll")]
         public async Task<IActionResult> GetGames()
         {
             try
             {
-                var lista = await _context.Games.OrderBy(g => g.GameName).Select(g => new {g.GameName, g.Genre, g.Developer, g.ReleaseDate})
+                var lista = await _context.Games.OrderBy(g => g.GameName).Select(g => new { g.GameName, g.Genre, g.Developer, g.ReleaseDate })
                     .ToListAsync();
-                return StatusCode(200, new {message = "A lista: ", result = lista});
-                
+                return StatusCode(200, new { message = "A lista: ", result = lista });
+
             }
             catch (Exception e)
             {
                 return StatusCode(400, new { message = "Hiba!" });
             }
-            }
+        }
+        [HttpDelete("DeleteGame{id}")]
 
+        //[Authorize(Roles = "admin")]
+        public async Task<IActionResult> DeleteGame(int Id)
+        {
+            var game = await _context.Games.FindAsync(Id);
+            if (game is null)
+            {
+                return StatusCode(404, new { message = "Nincs ilyen Game" });
+            }
+            _context.Games.Remove(game);
+            await _context.SaveChangesAsync();
+            return StatusCode(200, new { message = "A törlés sikeres" });
+        }
     }
 }

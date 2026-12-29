@@ -80,7 +80,7 @@ namespace GameDiaryBackend.Controllers
                 {
                     var newToken = _generateToken.Token(user.Id, user.Email!, user.Roles);
                     return StatusCode(200, new { message = "Sikeres bejelentkezés", token = newToken });
-                }                       
+                }
                 return StatusCode(401, new { message = "Hibás email vagy jelszó" });
             }
             catch (Exception e)
@@ -89,18 +89,33 @@ namespace GameDiaryBackend.Controllers
             }
 
         }
-        /*[HttpDelete("{id}")]
+        [HttpDelete("{id}")]
         [Authorize(Roles = "admin")]
         public async Task<IActionResult> DeleteUser(Guid id)
         {
-            if (IsOwnId(id))
+            try
             {
-                return StatusCode(400, new {message = "Önmagam nem törölhetem."})
+                var user = await _context.Users.FindAsync(id);
+
+                if (user is null)
+                {
+                    return StatusCode(404, new { message = "Nincs ilyen Felhasználó" });
+                }
+
+                _context.Users.Remove(user);
+                await _context.SaveChangesAsync();
+
+                return StatusCode(200, new { message = "A törölés sikeres!" });
+            }
+
+            catch (Exception e)
+            {
+                return StatusCode(500, new { message = "Szerver oldali hiba" , e.Message});
             }
         }
-        */
     }
-
 }
+     
+
 
 

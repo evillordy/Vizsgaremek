@@ -1,9 +1,12 @@
 
 using GameDiaryBackend.Models;
 using GameDiaryBackend.Services;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
+using System.Text;
 
 namespace GameDiaryBackend
 {
@@ -16,6 +19,27 @@ namespace GameDiaryBackend
 
             builder.Services.AddScoped<PasswordHasher>();
             builder.Services.AddScoped<GenerateToken>();
+
+            var secret = "egyedi-azonosito-ami-legalabb-harmincketto-karakteres";
+            var issuer = "auth-api";
+            var audience = "client-api";
+            var key = Encoding.ASCII.GetBytes(secret);
+            builder.Services.AddAuthentication(options =>
+            {
+                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+
+            }).AddJwtBearer(jwt => {
+                jwt.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters
+                {
+                    ValidateIssuerSigningKey = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(key),
+                    ValidateIssuer = true,
+                    ValidIssuer = issuer,
+                    ValidAudience = audience,
+                    ValidateAudience = true,
+                };
+            });
 
             // Add services to the container.
 
@@ -34,8 +58,9 @@ namespace GameDiaryBackend
 
             app.UseHttpsRedirection();
 
+            app.UseAuthentication();
             app.UseAuthorization();
-
+            
 
             app.MapControllers();
 

@@ -10,7 +10,12 @@ namespace GameDiaryBackend.Services
     {
         public string Token(Guid Id, string email, ICollection<Role> roles)
         {
-            //Token a Http Head be megy
+            /* A Token a scalárt megnyitva, a Headers mezőt lenyitva,
+              accept alatti mezőbe kell írni:
+            Authorization
+            és a tőle jobbra lévő mezőbe pedig, hogy
+            Bearer +ctrlV(Token)            
+            */
             var tokenHandler = new JwtSecurityTokenHandler();
             var key = Encoding.ASCII.GetBytes("egyedi-azonosito-ami-legalabb-harmincketto-karakteres");
             var claimList = new List<Claim>
