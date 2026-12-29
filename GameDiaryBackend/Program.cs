@@ -15,6 +15,8 @@ namespace GameDiaryBackend
             builder.Services.AddDbContext<GamediaryContext>(options => options.UseMySQL(builder.Configuration.GetConnectionString("Mysql")));
 
             builder.Services.AddScoped<PasswordHasher>();
+            builder.Services.AddScoped<GenerateToken>();
+
             // Add services to the container.
 
             builder.Services.AddControllers();

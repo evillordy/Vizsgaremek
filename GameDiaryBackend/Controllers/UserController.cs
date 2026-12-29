@@ -15,11 +15,13 @@ namespace GameDiaryBackend.Controllers
     {
         private readonly GamediaryContext _context;
         private readonly PasswordHasher _passwordHasher;
+        private readonly GenerateToken _generateToken;
 
-        public UserController(GamediaryContext context, PasswordHasher passwordHasher)
+        public UserController(GamediaryContext context, PasswordHasher passwordHasher, GenerateToken generateToken)
         {
             _context = context;
             _passwordHasher = passwordHasher;
+            _generateToken = generateToken;
         }
 
         [HttpPost("NewUser")]
@@ -76,7 +78,8 @@ namespace GameDiaryBackend.Controllers
 
                 if (isValid == true)
                 {
-                    return StatusCode(200, new { message = "Sikeres bejelentkezés", result = user });
+                    var newToken = _generateToken.Token(user.Id, user.Email!, user.Roles);
+                    return StatusCode(200, new { message = "Sikeres bejelentkezés", token = newToken });
                 }                       
                 return StatusCode(401, new { message = "Hibás email vagy jelszó" });
             }
