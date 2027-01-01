@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="stilo.css">
+    <title>Login</title>
+</head>
+
+<body>
+    <header class="fejlec">
+        <h2>Gamediary</h2>
+        <a href="./index.html" class="bgomb">Főoldal</a>
+        <input type="text" placeholder="Keresés...">
+
+
+         <a href="./reg.html" class="rgomb">Regisztráció</a>
+
+    </header>
+    <main>
+        <div>
+            <h2>Bejelentkezés</h2>
+            <form onsubmit="login(event)">
+                <label for="email">e-mail adress</label>
+                <input type="email" id="email" name="" email required>
+
+                <label for="pw">Jelszó</label>
+                <input type="password" id="password" name="password" required>
+
+                <p>
+                    <input type="checkbox" id="remeberme" name="remeberme">
+                    <label for="remeberme">Maradjak bejelentkezve</label>
+                </p>
+
+                <button type="submit" class="bgomb" >Bejelentkezés</button><a href="./indexlogged.html"></a>
+            </form>
+            <p>Még nincs fiókod?<a href="./reg.html">Regisztrálj!</a></p>
+        </div>
+    </main>
+    <script src="./login.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="stilo.css">
+    <title>Regisztráció</title>
+</head>
+
+<body>
+    <header class="fejlec">
+        <h2>Gamediary</h2>
+         <a href="./index.html" class="bgomb">Főoldal</a>
+        <input type="text" placeholder="Keresés...">
+         <a href="./login.html" class="bgomb">Bejelentkezés</a>
+    </header>
+    <main>
+    <div>
+    <h2>Regisztráció</h2>
+    <form onsubmit="reg(event)">
+        <label for="username">Felhasználónév</label>
+                <input type="text" id="username" name="username" required>
+
+                <label for="email">e-mail adress</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="pw">Jelszó (At least 8 charakter)</label>
+                <input type="password" id="pw" name="pw" minlength="8" required>
+
+                <label for="pw2">Jelszó újra</label>
+                <input type="password" id="pw2" name="pw2" minlength="8" required>
+            <button type="submit" class="rgomb">Regisztráció</button>
+    </form>
+</div>
+</main>
+<script src="./reg2.js"></script>
+</body>
+
+</html>

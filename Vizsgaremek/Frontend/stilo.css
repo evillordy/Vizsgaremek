@@ -1,0 +1,53 @@
+/* Alapbeállítások, hogy ne legyen fehér keret az oldal szélén */
+body {
+    margin: 0;
+    font-family: 'Times New Roman', Times, serif; 
+}
+
+/* A felső sáv stílusa */
+.fejlec {
+    position: sticky;
+    top: 0; 
+       
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #202020;
+    color: white;
+    padding: 15px 30px;
+    
+    /* Hogy görgetéskor mindig a többi elem FÖLÖTT maradjon */
+    z-index: 1000; 
+}
+nav {
+    display: flex;
+    justify-content: center; /*ezzel lesz reszponzív*/
+}
+
+.bgomb{
+    display: inline-block;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+    background-color: yellow;
+    color: black;
+}
+.rgomb{
+    display: inline-block;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border-color: wheat;
+      background-color: brown;
+    color:wheat;
+}
+label {
+  display: block;
+  margin-top: 12px;
+  align-self: center;
+
+}
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
