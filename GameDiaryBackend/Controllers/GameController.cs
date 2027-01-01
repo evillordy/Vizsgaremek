@@ -89,8 +89,8 @@ namespace GameDiaryBackend.Controllers
         }
         [HttpDelete("DeleteGame{id}")]
 
-        //[Authorize(Roles = "admin")]
-        public async Task<IActionResult> DeleteGame(int Id)
+        [Authorize(Roles = "admin")]
+        public async Task<IActionResult> DeleteGame(int Id) 
         {
             var game = await _context.Games.FindAsync(Id);
             if (game is null)

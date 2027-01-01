@@ -46,6 +46,12 @@ namespace GameDiaryBackend
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
+            //CORS: az Frontend (böngésző) elérhesse az API-t
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("Frontend", policy =>
+                    policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod());
+            });
 
             var app = builder.Build();
 
@@ -55,7 +61,7 @@ namespace GameDiaryBackend
                 app.MapOpenApi();
                 app.MapScalarApiReference();
             }
-
+            app.UseCors("Frontend");
             app.UseHttpsRedirection();
 
             app.UseAuthentication();

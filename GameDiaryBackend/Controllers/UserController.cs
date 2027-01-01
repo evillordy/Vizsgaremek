@@ -23,6 +23,7 @@ namespace GameDiaryBackend.Controllers
             _passwordHasher = passwordHasher;
             _generateToken = generateToken;
         }
+      
 
         [HttpPost("NewUser")]
         public async Task<IActionResult> NewUser([FromBody] Models.DTO.NewUserDto? newUserDto)
@@ -32,6 +33,7 @@ namespace GameDiaryBackend.Controllers
                 return BadRequest(new { message = "Hiányzó kérésadat." });
             }
 
+         
             try
             {
                 (var hash, var salt) = _passwordHasher.HashPassword(newUserDto.Password);
@@ -41,10 +43,11 @@ namespace GameDiaryBackend.Controllers
                     UserName = newUserDto.UserName,
                     Email = newUserDto.Email,
                     Password = hash,
-                    Salt = salt
+                    Salt = salt,
                 };
+            
 
-                await _context.Users.AddAsync(user);
+                await _context.Users.AddAsync(user);             
                 await _context.SaveChangesAsync();
 
                 return StatusCode(201, new { message = "OK!!!" });
