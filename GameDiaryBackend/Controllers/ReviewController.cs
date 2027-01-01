@@ -14,10 +14,11 @@ namespace GameDiaryBackend.Controllers
         {
             _context =context;
         }
-        [HttpPost("NewReview")]
+       /* [HttpPost("NewReview")]
         public async Task<IActionResult> NewReview([FromBody] NewReviewDto newReviewDto)
         {
 
         }
+       */
     }
 }

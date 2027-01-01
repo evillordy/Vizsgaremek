@@ -64,27 +64,39 @@ namespace GameDiaryBackend.Controllers
 
 
         [HttpPost("login")]
-        public async Task<IActionResult> Login([FromBody] Models.DTO.LoginDto loginDto)
+        public async Task<IActionResult> Login([FromBody] Models.DTO.LoginDto? loginDto)
         {
-
+            if (loginDto is null || string.IsNullOrWhiteSpace(loginDto.Email) || string.IsNullOrEmpty(loginDto.Password))
+            {
+                return BadRequest(new { message = "E-mail cím és jelszó megadása kötelező." });
+            }
             try
             {
-                var user = await _context.Users.Include(u => u.Roles)
-                    .SingleOrDefaultAsync(u => u.Email == loginDto.Email);
+                var normalizedEmail = loginDto.Email.Trim().ToLowerInvariant();
+
+                var user = await _context.Users
+                    .Include(u => u.Roles)
+                    .SingleOrDefaultAsync(u => u.Email != null && u.Email.ToLower() == normalizedEmail);
 
                 if (user is null)
                 {
                     return StatusCode(404, new { message = "Nincs ilyen regisztrált fiók." });
                 }
-                // Ez vizsgálja meg hogy loginDto ban tárol jelszó az ugyanaz e mint a user adatbázisban lévő tikosítással
-                var isValid = _passwordHasher.Verify(loginDto.Password!, user.Password!, user.Salt!);
 
-                if (isValid == true)
+                if (string.IsNullOrEmpty(user.Password) || string.IsNullOrEmpty(user.Salt))
                 {
-                    var newToken = _generateToken.Token(user.Id, user.Email!, user.Roles);
-                    return StatusCode(200, new { message = "Sikeres bejelentkezés", token = newToken });
+                    return StatusCode(401, new { message = "Hibás email vagy jelszó" });
                 }
-                return StatusCode(401, new { message = "Hibás email vagy jelszó" });
+
+                var isValid = _passwordHasher.Verify(loginDto.Password, user.Password, user.Salt);
+
+                if (!isValid)
+                {
+                    return StatusCode(401, new { message = "Hibás email vagy jelszó" });
+                }
+
+                var newToken = _generateToken.Token(user.Id, user.Email!, user.Roles);
+                return StatusCode(200, new { message = "Sikeres bejelentkezés", token = newToken });
             }
             catch (Exception e)
             {
